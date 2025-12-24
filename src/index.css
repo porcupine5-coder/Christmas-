@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .gift-box {
+    @apply relative cursor-pointer transition-all duration-300 ease-out;
+    @apply bg-gradient-to-br from-christmas-red to-red-700;
+    @apply border-4 border-christmas-gold rounded-lg;
+    @apply shadow-lg hover:shadow-2xl;
+    @apply animate-pulse-glow;
+    /* 3D Cube Effect */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .gift-box:hover {
+    @apply scale-105;
+    box-shadow: 0 0 40px rgba(245, 158, 11, 0.6);
+  }
+
+  .gift-box-3d {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .gift-box-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    border: 3px solid #F59E0B;
+  }
+
+  .gift-box-front { transform: translateZ(20px); }
+  .gift-box-back { transform: translateZ(-20px) rotateY(180deg); }
+  .gift-box-right { transform: rotateY(90deg) translateZ(20px); }
+  .gift-box-left { transform: rotateY(-90deg) translateZ(20px); }
+  .gift-box-top { 
+    transform: rotateX(90deg) translateZ(20px); 
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  }
+  .gift-box-bottom { transform: rotateX(-90deg) translateZ(20px); }
+
+  .gift-ribbon {
+    @apply absolute inset-0 pointer-events-none;
+  }
+
+  .gift-ribbon::before {
+    content: '';
+    @apply absolute top-0 left-1/2 transform -translate-x-1/2;
+    @apply w-4 h-full bg-christmas-gold;
+  }
+
+  .gift-ribbon::after {
+    content: '';
+    @apply absolute top-1/2 left-0 transform -translate-y-1/2;
+    @apply w-full h-4 bg-christmas-gold;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+    @apply backdrop-blur-sm;
+  }
+
+  .letter-paper {
+    background: linear-gradient(135deg, #fffaf0 0%, #f5f5dc 100%);
+    background-image: 
+      linear-gradient(90deg, rgba(255,215,0,0.1) 1px, transparent 1px),
+      linear-gradient(rgba(255,215,0,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
